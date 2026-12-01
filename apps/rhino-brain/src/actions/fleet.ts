@@ -28,6 +28,7 @@ export async function upsertVehicle(_prev: ActionResult | null, formData: FormDa
   const data = {
     name, plate: g("plate", 20), vin: g("vin", 30), makeModel: g("makeModel"),
     assignedTo: g("assignedTo", 80), notes: g("notes", 500),
+    epassNo: g("epassNo", 40), sunpassNo: g("sunpassNo", 40), wexCardNo: g("wexCardNo", 40),
     odometer: Number.isFinite(odoRaw) && odoRaw > 0 ? odoRaw : null,
     active: formData.get("active") !== "off",
   };

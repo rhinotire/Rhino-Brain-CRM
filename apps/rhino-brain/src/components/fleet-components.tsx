@@ -16,6 +16,7 @@ export const MAINT_TYPES: Record<string, string> = {
 export type VehicleDTO = {
   id: string; name: string; plate: string | null; vin: string | null; makeModel: string | null;
   assignedTo: string | null; odometer: number | null; active: boolean; notes: string | null;
+  epassNo: string | null; sunpassNo: string | null; wexCardNo: string | null;
 };
 
 function useDone(state: { ok?: boolean; error?: string } | null, msg: string, close: () => void) {
@@ -46,6 +47,9 @@ export function VehicleButton({ vehicle }: { vehicle?: VehicleDTO }) {
             <Field label="VIN"><Input name="vin" defaultValue={vehicle?.vin ?? ""} /></Field>
             <Field label="Current driver"><Input name="assignedTo" defaultValue={vehicle?.assignedTo ?? ""} /></Field>
             <Field label="Odometer (mi)"><Input name="odometer" inputMode="numeric" defaultValue={vehicle?.odometer ?? ""} /></Field>
+            <Field label="E-PASS No."><Input name="epassNo" defaultValue={vehicle?.epassNo ?? ""} /></Field>
+            <Field label="SunPass No."><Input name="sunpassNo" defaultValue={vehicle?.sunpassNo ?? ""} /></Field>
+            <Field label="WEX gas card No."><Input name="wexCardNo" defaultValue={vehicle?.wexCardNo ?? ""} /></Field>
           </div>
           <Field label="Notes"><Textarea name="notes" rows={2} defaultValue={vehicle?.notes ?? ""} /></Field>
           {vehicle && (

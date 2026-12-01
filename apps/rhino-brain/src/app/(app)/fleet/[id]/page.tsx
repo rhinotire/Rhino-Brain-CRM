@@ -34,6 +34,7 @@ export default async function VehiclePage({ params }: { params: { id: string } }
     id: vehicle.id, name: vehicle.name, plate: vehicle.plate, vin: vehicle.vin,
     makeModel: vehicle.makeModel, assignedTo: vehicle.assignedTo,
     odometer: vehicle.odometer, active: vehicle.active, notes: vehicle.notes,
+    epassNo: vehicle.epassNo, sunpassNo: vehicle.sunpassNo, wexCardNo: vehicle.wexCardNo,
   };
   const totalUpkeep = vehicle.maintenances.reduce((s, m) => s + Number(m.cost ?? 0), 0);
 
@@ -51,6 +52,13 @@ export default async function VehiclePage({ params }: { params: { id: string } }
             {vehicle.odometer && <span>{vehicle.odometer.toLocaleString()} mi</span>}
             <span>Upkeep total: {fmtMoney(totalUpkeep)}</span>
           </div>
+          {(vehicle.epassNo || vehicle.sunpassNo || vehicle.wexCardNo) && (
+            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+              {vehicle.epassNo && <span>E-PASS: {vehicle.epassNo}</span>}
+              {vehicle.sunpassNo && <span>SunPass: {vehicle.sunpassNo}</span>}
+              {vehicle.wexCardNo && <span>WEX card: {vehicle.wexCardNo}</span>}
+            </div>
+          )}
           {vehicle.notes && <p className="mt-1 text-xs text-slate-400">{vehicle.notes}</p>}
         </div>
         <div className="flex gap-2">

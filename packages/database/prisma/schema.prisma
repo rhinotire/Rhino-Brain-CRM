@@ -1911,6 +1911,9 @@ model Vehicle {
   makeModel    String? // "Ford F-600 2019"
   assignedTo   String? // current driver (free text)
   odometer     Int?
+  epassNo      String? // E-PASS toll transponder #
+  sunpassNo    String? // SunPass toll transponder #
+  wexCardNo    String? // WEX fuel card #
   active       Boolean              @default(true)
   notes        String?
   locationId   String
